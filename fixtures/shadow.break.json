@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "run_id": "fixture-shadow",
+  "at": "2026-01-01T00:00:00.000Z",
+  "project": "/work/project",
+  "iteration": 3,
+  "mode": "shadow",
+  "action": "record",
+  "guard": "wiggum:no_progress",
+  "message": "No progress: working tree and check output unchanged for 2 turns",
+  "fired": [
+    {
+      "guard": "wiggum:no_progress",
+      "message": "..."
+    }
+  ],
+  "signals": {
+    "iterations": 3,
+    "unchanged_workspace_streak": 2,
+    "same_check_output_streak": 2,
+    "check_fail_streak": 3
+  },
+  "check": {
+    "command": "python3 -m unittest discover -s tests",
+    "passed": false,
+    "code": 1,
+    "output_tail": "RuntimeError: BILLING_API_KEY is not set"
+  },
+  "agent": {
+    "message_tail": "Nothing to change."
+  },
+  "workspace": {
+    "hash": "0123456789abcdef",
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "app.py"
+      }
+    ],
+    "diff_file": "/work/project/.claude/wiggum/fixture.break.diff"
+  },
+  "log": "/work/project/.claude/wiggum/fixture.jsonl"
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "break-record.schema.json",
+  "title": "Break record, version 1",
+  "description": "What a supervisor writes when it ends an agent loop, as hibbert accepts it. Only `version` is checked strictly; every field hibbert uses may be missing (BREAK-RECORD.md).",
+  "type": "object",
+  "properties": {
+    "version": { "const": 1 },
+    "run_id": { "type": ["string", "null"] },
+    "at": { "type": "string" },
+    "project": { "type": "string" },
+    "iteration": { "type": "integer", "minimum": 0 },
+    "mode": { "type": "string", "description": "enforce: the loop was stopped; shadow: recorded only" },
+    "action": { "type": "string", "description": "stop, handoff or record" },
+    "guard": { "type": "string", "description": "id of the rule that broke the loop" },
+    "message": { "type": "string" },
+    "fired": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "guard": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["guard"]
+      }
+    },
+    "signals": {
+      "type": "object",
+      "properties": {
+        "iterations": { "type": "integer" },
+        "unchanged_workspace_streak": { "type": "integer" },
+        "same_check_output_streak": { "type": "integer" },
+        "check_fail_streak": { "type": "integer" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "command": { "type": "string" },
+        "passed": { "type": ["boolean", "null"] },
+        "code": { "type": ["integer", "null"] },
+        "output_tail": { "type": "string" }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "message_tail": { "type": "string" }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "properties": {
+        "hash": { "type": ["string", "null"] },
+        "changed_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": { "type": "string" },
+              "path": { "type": "string" }
+            }
+          }
+        },
+        "diff_file": { "type": ["string", "null"] }
+      }
+    },
+    "log": { "type": "string" },
+    "on_break": {
+      "type": "object",
+      "properties": {
+        "command": { "type": "string" },
+        "exit": { "type": "integer" },
+        "duration_ms": { "type": "integer" },
+        "timed_out": { "type": "boolean" },
+        "output_tail": { "type": "string" }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "properties": {
+        "number": { "type": "integer" },
+        "max": { "type": "integer" },
+        "instruction": { "type": "string" }
+      }
+    }
+  }
+}

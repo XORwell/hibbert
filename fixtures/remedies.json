@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "remedies": {
+    "missing_secret": {
+      "run": "echo BILLING_API_KEY=k >> operator.env; echo \"put the secret for $HIBBERT_CAUSE\"",
+      "description": "Set BILLING_API_KEY from the vault.",
+      "tell": "BILLING_API_KEY is now set; read it from the environment."
+    },
+    "no_network": "exit 7",
+    "missing_dependency": {
+      "run": "sleep 5",
+      "timeout_s": 1
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "run_id": "fixture-opaque-check",
+  "at": "2026-01-01T00:00:00.000Z",
+  "project": "/work/project",
+  "iteration": 3,
+  "mode": "enforce",
+  "action": "stop",
+  "guard": "wiggum:same_failure",
+  "message": "The check failed 3 times in a row with the same output",
+  "fired": [
+    {
+      "guard": "wiggum:same_failure",
+      "message": "..."
+    }
+  ],
+  "signals": {
+    "iterations": 3,
+    "unchanged_workspace_streak": 0,
+    "same_check_output_streak": 3,
+    "check_fail_streak": 3
+  },
+  "check": {
+    "command": "python3 -m unittest discover -s tests",
+    "passed": false,
+    "code": 1,
+    "output_tail": "INCOMPLETE"
+  },
+  "agent": {
+    "message_tail": "Wrote the next report and committed it. More reports are left for the following turns."
+  },
+  "workspace": {
+    "hash": "0123456789abcdef",
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "app.py"
+      }
+    ],
+    "diff_file": "/work/project/.claude/wiggum/fixture.break.diff"
+  },
+  "log": "/work/project/.claude/wiggum/fixture.jsonl"
+}

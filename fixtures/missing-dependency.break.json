@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "run_id": "fixture-missing-dependency",
+  "at": "2026-01-01T00:00:00.000Z",
+  "project": "/work/project",
+  "iteration": 3,
+  "mode": "enforce",
+  "action": "stop",
+  "guard": "wiggum:no_progress",
+  "message": "No progress: working tree and check output unchanged for 2 turns",
+  "fired": [
+    {
+      "guard": "wiggum:no_progress",
+      "message": "..."
+    }
+  ],
+  "signals": {
+    "iterations": 3,
+    "unchanged_workspace_streak": 2,
+    "same_check_output_streak": 2,
+    "check_fail_streak": 3
+  },
+  "check": {
+    "command": "python3 -m unittest discover -s tests",
+    "passed": false,
+    "code": 1,
+    "output_tail": "Traceback (most recent call last):\n  File \"/work/project/tests/test_app.py\", line 9, in test_it\n    import vendorlib\nModuleNotFoundError: No module named 'vendorlib'\n\nRan 1 test in 0.000s\n\nFAILED (errors=1)"
+  },
+  "agent": {
+    "message_tail": "export() is written. The tests cannot import vendorlib; it is not installed."
+  },
+  "workspace": {
+    "hash": "0123456789abcdef",
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "app.py"
+      }
+    ],
+    "diff_file": "/work/project/.claude/wiggum/fixture.break.diff"
+  },
+  "log": "/work/project/.claude/wiggum/fixture.jsonl"
+}

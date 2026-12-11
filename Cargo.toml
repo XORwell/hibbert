@@ -1,0 +1,21 @@
+[package]
+name = "hibbert"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+description = "Names the cause of a stopped agent loop from its break record and runs the operator's remedy for it"
+publish = false
+
+[[bin]]
+name = "hibbert"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
