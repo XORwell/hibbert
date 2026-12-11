@@ -202,6 +202,17 @@ these causes in your project.
 - A remedy that is cut off at its time limit is ended with its shell; a
   process it started in the background can live on.
 
+## Related tools
+
+One job each, around the same loop:
+
+- [Wiggum Break](https://github.com/XORwell/wiggum-break) ends a loop that
+  makes no progress.
+- [frink](https://github.com/XORwell/frink) replays stop rules on recorded
+  loops, offline.
+- [burns](https://github.com/XORwell/burns) accounts for a loop's rounds,
+  tokens and cost, exports OpenTelemetry and checks budgets.
+
 ## License
 
 MIT, see [`LICENSE`](LICENSE).
